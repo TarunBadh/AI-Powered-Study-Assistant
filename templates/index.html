@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Powered Study Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+    <nav class="topbar">
+      <p class="brand">AI Powered Study Assistant</p>
+      <button id="themeToggleBtn" class="ghost-btn" type="button">Toggle Theme</button>
+    </nav>
+
+    <header class="hero">
+      <p class="badge">AI STUDY TOOLKIT</p>
+      <h1>Upload Notes. Learn Faster.</h1>
+      <p class="subtitle">Turn your PDF notes into summary, flashcards, quiz questions, and instant Q&A.</p>
+      <div id="docMeta" class="meta-row"></div>
+    </header>
+
+    <section class="panel upload-panel">
+      <h2>1. Upload PDF Notes</h2>
+      <form id="uploadForm">
+        <input type="file" id="pdfFile" accept="application/pdf" required />
+        <button type="submit">Upload PDF</button>
+      </form>
+      <p id="uploadStatus" class="status"></p>
+    </section>
+
+    <section class="panel actions-panel">
+      <h2>2. Generate Study Material</h2>
+      <div class="control-row">
+        <label for="itemCount">Items per generation</label>
+        <select id="itemCount">
+          <option value="5">5</option>
+          <option value="8">8</option>
+          <option value="10" selected>10</option>
+          <option value="12">12</option>
+          <option value="15">15</option>
+        </select>
+      </div>
+      <div class="action-grid">
+        <button id="summaryBtn" disabled>Generate Summary</button>
+        <button id="flashcardsBtn" disabled>Generate Flashcards</button>
+        <button id="quizBtn" disabled>Generate Quiz</button>
+      </div>
+      <p id="actionStatus" class="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Ask from Notes</h2>
+      <div class="ask-row">
+        <input id="questionInput" type="text" placeholder="Ask a question from your uploaded notes" />
+        <button id="askBtn" disabled>Ask AI</button>
+      </div>
+      <div id="answerOutput" class="output scrollable answer-scroll"></div>
+    </section>
+
+    <section class="result-grid">
+      <section class="panel">
+        <h2>Summary</h2>
+        <div id="summaryOutput" class="output scrollable summary-scroll"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Flashcards</h2>
+        <div id="flashcardsOutput" class="cards scrollable cards-scroll"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Quiz</h2>
+        <div id="quizOutput" class="quiz scrollable quiz-scroll"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
